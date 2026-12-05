@@ -45,9 +45,14 @@ Create a `.env.local` file in the root directory:
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
 ALLOWED_EMAIL=your.email@example.com
+
+# Local only. Skips the magic-link login screen. Ignored in production.
+SKIP_AUTH=true
+# Required when SKIP_AUTH=true (Settings → API → service_role). Never expose this to the browser.
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 ```
 
-**⚠️ Important**: The `ALLOWED_EMAIL` must match the email address you'll use to log in.
+**⚠️ Important**: The `ALLOWED_EMAIL` must match the email address you'll use to log in. Leave `SKIP_AUTH` unset (or not `true`) when you want the magic link. `SKIP_AUTH` only applies when `NODE_ENV` is not `production`.
 
 ### 4. Install Dependencies
 
