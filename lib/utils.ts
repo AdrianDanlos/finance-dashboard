@@ -1,4 +1,4 @@
-import type { AssetEntry } from '@/types/database'
+import type { AssetEntry, PlannerTarget } from '@/types/database'
 
 export interface AssetAllocation {
   asset_type: string
@@ -33,6 +33,17 @@ export function calculateAssetAllocation(entries: AssetEntry[]): AssetAllocation
       platforms: Array.from(data.platforms),
     }))
     .sort((a, b) => b.total - a.total)
+}
+
+export function plannerTargetsToAllocation(targets: PlannerTarget[]): AssetAllocation[] {
+  return targets
+    .map((target) => ({
+      asset_type: target.asset_type,
+      total: target.percentage,
+      percentage: target.percentage,
+      platforms: [] as string[],
+    }))
+    .sort((a, b) => b.percentage - a.percentage)
 }
 
 export function calculatePlatformAllocation(entries: AssetEntry[]): PlatformAllocation[] {

@@ -23,6 +23,7 @@ export default function Nav({ entryCount = 0, trailing }: NavProps) {
   const navItems = [
     { href: '/', label: 'Portfolio' },
     { href: '/manage', label: 'Manage' },
+    { href: '/planner', label: 'Planner' },
   ]
 
   return (

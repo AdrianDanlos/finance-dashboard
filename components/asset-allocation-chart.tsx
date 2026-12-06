@@ -10,6 +10,7 @@ const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'
 interface AssetAllocationChartProps {
   data: AssetAllocation[]
   hideAmounts?: boolean
+  title?: string
 }
 
 // Format amount in compact form (e.g., 40000 -> "40k")
@@ -22,7 +23,11 @@ function formatCompactAmount(amount: number): string {
   return `€${amount.toFixed(0)}`
 }
 
-export default function AssetAllocationChart({ data, hideAmounts = false }: AssetAllocationChartProps) {
+export default function AssetAllocationChart({
+  data,
+  hideAmounts = false,
+  title = 'Asset Allocation',
+}: AssetAllocationChartProps) {
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
@@ -60,7 +65,7 @@ export default function AssetAllocationChart({ data, hideAmounts = false }: Asse
       style={{ outline: 'none' }}
       onMouseDown={(e) => e.preventDefault()}
     >
-      <h2 className="mb-5 sm:mb-4 text-lg font-semibold text-zinc-900">Asset Allocation</h2>
+      <h2 className="mb-5 sm:mb-4 text-lg font-semibold text-zinc-900">{title}</h2>
       
       {/* Flex container for chart and cards side-by-side on desktop */}
       <div className="flex flex-col sm:flex-row sm:gap-6">
