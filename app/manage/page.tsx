@@ -7,7 +7,7 @@ import { formatCurrency } from '@/lib/utils'
 import type { AssetEntry } from '@/types/database'
 import { format } from 'date-fns'
 
-export default function DataPage() {
+export default function ManagePage() {
   const [entries, setEntries] = useState<AssetEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [editingId, setEditingId] = useState<string | null>(null)
@@ -147,7 +147,7 @@ export default function DataPage() {
       <Nav entryCount={entries.length} />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-semibold text-zinc-900">Data Management</h1>
+          <h1 className="text-3xl font-semibold text-zinc-900">Manage</h1>
           <p className="mt-2 text-sm text-zinc-600">Manage your asset entries</p>
         </div>
 

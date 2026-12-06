@@ -14,7 +14,7 @@ import { format } from 'date-fns'
 
 const HIDE_AMOUNTS_KEY = 'finance-dashboard-hide-amounts'
 
-export default function HomePage() {
+export default function PortfolioPage() {
   const router = useRouter()
   const [assets, setAssets] = useState<AssetEntry[]>([])
   const [loading, setLoading] = useState(true)
