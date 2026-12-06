@@ -9,6 +9,7 @@ const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'
 
 interface AssetAllocationChartProps {
   data: AssetAllocation[]
+  hideAmounts?: boolean
 }
 
 // Format amount in compact form (e.g., 40000 -> "40k")
@@ -21,7 +22,7 @@ function formatCompactAmount(amount: number): string {
   return `€${amount.toFixed(0)}`
 }
 
-export default function AssetAllocationChart({ data }: AssetAllocationChartProps) {
+export default function AssetAllocationChart({ data, hideAmounts = false }: AssetAllocationChartProps) {
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
@@ -73,8 +74,10 @@ export default function AssetAllocationChart({ data }: AssetAllocationChartProps
                 cy="50%"
                 labelLine={false}
                 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                label={isMobile ? false : (entry: any) => 
-                  `${entry.assetType}: ${formatCompactAmount(entry.value)} (${entry.percentage.toFixed(1)}%)`
+                label={isMobile ? false : (entry: any) =>
+                  hideAmounts
+                    ? `${entry.assetType}: ${entry.percentage.toFixed(1)}%`
+                    : `${entry.assetType}: ${formatCompactAmount(entry.value)} (${entry.percentage.toFixed(1)}%)`
                 }
                 outerRadius={isMobile ? 60 : 100}
                 innerRadius={isMobile ? 30 : 50}
@@ -108,8 +111,14 @@ export default function AssetAllocationChart({ data }: AssetAllocationChartProps
                 </div>
               </div>
               <div className="text-right shrink-0 ml-2">
-                <p className="text-sm font-semibold text-zinc-900">{formatCurrency(entry.value)}</p>
-                <p className="text-xs text-zinc-600">{entry.percentage.toFixed(1)}%</p>
+                {hideAmounts ? (
+                  <p className="text-sm font-semibold text-zinc-900">{entry.percentage.toFixed(1)}%</p>
+                ) : (
+                  <>
+                    <p className="text-sm font-semibold text-zinc-900">{formatCurrency(entry.value)}</p>
+                    <p className="text-xs text-zinc-600">{entry.percentage.toFixed(1)}%</p>
+                  </>
+                )}
               </div>
             </div>
           ))}

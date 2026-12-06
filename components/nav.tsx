@@ -1,14 +1,16 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
 interface NavProps {
   entryCount?: number
+  trailing?: ReactNode
 }
 
-export default function Nav({ entryCount = 0 }: NavProps) {
+export default function Nav({ entryCount = 0, trailing }: NavProps) {
   const pathname = usePathname()
   const supabase = createClient()
 
@@ -50,12 +52,15 @@ export default function Nav({ entryCount = 0 }: NavProps) {
               </span>
             )}
           </div>
-          <button
-            onClick={handleSignOut}
-            className="cursor-pointer text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors"
-          >
-            Sign Out
-          </button>
+          <div className="flex items-center gap-3">
+            {trailing}
+            <button
+              onClick={handleSignOut}
+              className="cursor-pointer text-sm font-medium text-zinc-600 hover:text-zinc-900 transition-colors"
+            >
+              Sign Out
+            </button>
+          </div>
         </div>
       </div>
     </nav>
