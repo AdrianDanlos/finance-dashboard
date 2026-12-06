@@ -7,12 +7,6 @@ export interface AssetAllocation {
   platforms: string[]
 }
 
-export interface PlatformAllocation {
-  platform: string
-  total: number
-  percentage: number
-}
-
 export function calculateAssetAllocation(entries: AssetEntry[]): AssetAllocation[] {
   const grandTotal = entries.reduce((sum, entry) => sum + entry.amount, 0)
   const grouped = entries.reduce((acc, entry) => {
@@ -44,23 +38,6 @@ export function plannerTargetsToAllocation(targets: PlannerTarget[]): AssetAlloc
       platforms: [] as string[],
     }))
     .sort((a, b) => b.percentage - a.percentage)
-}
-
-export function calculatePlatformAllocation(entries: AssetEntry[]): PlatformAllocation[] {
-  const grandTotal = entries.reduce((sum, entry) => sum + entry.amount, 0)
-  const grouped = entries.reduce((acc, entry) => {
-    const key = entry.platform
-    acc[key] = (acc[key] || 0) + entry.amount
-    return acc
-  }, {} as Record<string, number>)
-
-  return Object.entries(grouped)
-    .map(([platform, total]) => ({
-      platform,
-      total,
-      percentage: grandTotal > 0 ? (total / grandTotal) * 100 : 0,
-    }))
-    .sort((a, b) => b.total - a.total)
 }
 
 export function formatCurrency(amount: number): string {
